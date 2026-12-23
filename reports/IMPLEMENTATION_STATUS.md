@@ -22,9 +22,10 @@
 | كتابة المخرجات | ✅ مكتمل | عبر `session.write_file` فقط (لا كتابة مباشرة على مسارات المهمة من الـ harness) |
 | الإلغاء (`cancel`) | ✅ مكتمل | `taskbridge` يرسل `done` فوراً عند الإلغاء؛ الوكيل يعيد ملخصاً يوضح الإيقاف المبكر |
 | اختبارات محلية | ✅ ناجحة | `test_agent_loop`, `test_e2e_synthetic`, `test_cost_estimation` + فحص بروتوكول محلي بدون Docker |
-| تقارير | ✅ محدثة | جميع ملفات `reports/` أعيد كتابتها لتطابق التنفيذ الحالي |
-| التحقق الرسمي على Linux | ⏳ محجوب | يحتاج WSL2 Ubuntu سليماً أو خادم Linux + اعتماد نموذج حقيقي |
-| درجة رسمية | ❌ لم تُحصل بعد | لا يوجد تقييم رسمي حتى الآن |
+| تقارير | ✅ محدثة | جميع ملفات `reports/` مطابقة للتنفيذ والبيئة الحالية |
+| بيئة التحقق الرسمي على Linux | ✅ جاهزة | WSL2 Ubuntu 24.04.5 على `F:\WSL\Ubuntu` + Docker Desktop 29.10.1 متكامل + `/root/ple@40357c9` نظيف + `uv 0.14.0` |
+| التحقق الرسمي على Linux | ⚠️ Plumbing Only | `kit check` الرسمي غير المعدّل Run L1 على `/root/entry-copy@efd9ff4`: 8 مراحل PASS + `artifacts` WARN (`ready=false`)؛ يحتاج نموذجاً حقيقياً |
+| درجة رسمية | ❌ لم تُحصل بعد | يحتاج اعتماد نموذج حقيقي + `HF_TOKEN` + تشغيل `eval/run.py` |
 
 ---
 
@@ -44,18 +45,19 @@
 
 | المعيار | الحالة | الدليل |
 |---------|--------|--------|
-| `submission.yaml` صالح حسب المخطط الرسمي | ✅ | `[PASS] submission.yaml` من kit check |
+| `submission.yaml` صالح حسب المخطط الرسمي | ✅ | `[PASS] submission.yaml` من kit check (Run L1 وRun 8) |
 | البروتوكول الرسمي (v1) عبر WebSocket | ✅ | `taskbridge.py` + `serve.py` + نجاح `local_protocol_probe.py` |
 | رسائل `exec`/`read_file`/`write_file`/`http` | ✅ | تُرسل عبر `Session.request` في `taskbridge` |
 | رسائل `log`/`usage`/`done`/`error` | ✅ | يديرها `taskbridge` + `session.log`/`session.usage` |
-| MCP Discovery + استدعاء أداة | ✅ (محلياً) | فحص البروتوكول المحلي: `http=4`, `mcp.txt == MCP-...` |
-| Cancel خلال فترة السماح (10 ثوانٍ) | ✅ (محلياً) | فحص البروتوكول المحلي: `done_after_cancel=True` |
+| MCP Discovery + استدعاء أداة | ✅ (محلياً) | فحص البروتوكول المحلي: `http=4`, `mcp.txt == MCP-...`؛ وRun L1: `mcp` PASS |
+| Cancel خلال فترة السماح (10 ثوانٍ) | ✅ (محلياً) | فحص البروتوكول المحلي: `done_after_cancel=True`؛ وRun L1: `cancel` PASS |
 | عدم استخدام `open()` على مسارات المهمة | ✅ | جميع عمليات الملفات تمر عبر `session.exec`/`read_file`/`write_file` |
 | عدم قراءة `task.toml`/`instruction.md` محلياً | ✅ | التعليمات تأتي فقط من رسالة `task` الأولى |
 | اختبارات محلية ناجحة | ✅ | انظر `TEST_RESULTS.md` |
-| `kit check` (Windows-hosted، بلومبينغ فقط) | ✅ 8 مراحل PASS + `artifacts` WARN | Run 8 على commit `8e2731a`: submission.yaml/files/build/model/listen/smoke/mcp/cancel PASS؛ `artifacts` WARN لغياب dev-set؛ `ready=false` |
-| `kit check` كامل على بيئة Linux رسمية | ⏳ | Windows-hosted kit check هو بلومبينغ فقط؛ WSL2 المحلي غير متاح |
-| اعتماد نموذج حقيقي (`MODEL_BASE_URL`/`MODEL_API_KEY`) | ❌ | `local.env` يحتوي قيماً مؤقتة تشير إلى mock proxy |
+| `kit check` الرسمي غير المعدّل على Linux (mock/plumbing) | ✅ 8 مراحل PASS + `artifacts` WARN | Run L1 على `/root/entry-copy@efd9ff4` مع `/root/ple@40357c9`: submission.yaml/files/build/model/listen/smoke/mcp/cancel PASS؛ `artifacts` WARN لغياب dev-set؛ `ready=false`؛ السجل `E:\claim\test_harness\kitcheck_linux_run1.out.log` |
+| `kit check` (Windows-hosted، تاريخي) | ⚠️ 8 مراحل PASS + `artifacts` WARN | Run 8 على commit `8e2731a` بنسخة معدّلة — تاريخي وبلومبينغ فقط |
+| `kit check` كامل على Linux رسمي بنموذج حقيقي | ⏳ | يتطلب اعتماد نموذج حقيقي في `local.env` |
+| اعتماد نموذج حقيقي (`MODEL_BASE_URL`/`MODEL_API_KEY` أو proxy) | ❌ | `local.env` يحتوي قيماً مؤقتة تشير إلى mock proxy |
 | `HF_TOKEN` لمجموعة PLE | ❌ | غير متوفر؛ لم تُشغَّل مهام dev الحقيقية |
 | أول درجة تقييم رسمية | ❌ | لم تُحصل بعد |
 
@@ -64,7 +66,7 @@
 ## 4. الخطوات التالية الفورية
 
 1. ~~إكمال/حفظ نتيجة `kit check` الأخيرة على Windows كدليل بلومبينغ فقط.~~ ✅ تم حفظ Run 8 في `KIT_CHECK_RESULTS.md` (كل المراحل القابلة للتشغيل PASS، `artifacts` WARN، `ready=false`).
-2. إعادة تثبيت WSL2 Ubuntu (أو توفير خادم Linux) لتشغيل kit الرسمي دون تعديلات.
-3. توفير اعتماد نموذج حقيقي (`MODEL_BASE_URL`, `MODEL_API_KEY`) — لا تُجرى نداءات مدفوعة دون إذن صريح.
-4. تشغيل `kit check` الرسمي على Linux ثم أول مهمة dev للحصول على درجة رسمية.
+2. ~~تثبيت WSL2 Ubuntu + تكامل Docker + استنساخ kit الرسمي النظيف + تشغيل `kit check` بلومبينغ.~~ ✅ تم (Run L1 على Linux: 8 مراحل PASS + `artifacts` WARN، `KIT_EXIT=0`).
+3. توفير اعتماد نموذج حقيقي (`MODEL_PROXY_URL`/`MODEL_PROXY_KEY` أو `MODEL_BASE_URL`/`MODEL_API_KEY`) — لا تُجرى نداءات مدفوعة دون إذن صريح.
+4. إعادة تشغيل `kit check` الرسمي على Linux بنموذج حقيقي، ثم ضبط `HF_TOKEN` وتشغيل أول مهمة dev عبر `eval/run.py` للحصول على درجة رسمية و`artifacts/`.
 5. عدم البدء في تطوير تخصصات هندسية إضافية قبل نجاح التوافق الرسمي.

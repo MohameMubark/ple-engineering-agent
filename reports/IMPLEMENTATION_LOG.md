@@ -4,6 +4,8 @@
 **التاريخ:** 23 ديسمبر 2026  
 **الغرض:** سجل تنفيذ المرحلة 2.1/2.2 — التوافق الرسمي والبروتوكول
 
+> **تحديث لاحق (23 Dec 2026):** بيئة Linux الرسمية أصبحت جاهزة (WSL2 Ubuntu-24.04 + Docker Desktop 29.10.1 + `/root/ple@40357c9` نظيف)، و`kit check` الرسمي غير المعدّل نجح بلومبينغ (Run L1: 8 مراحل PASS + `artifacts` WARN، `ready=false`). ما يلي سجل تاريخي للمرحلة 2.1/2.2؛ الحالة الحالية في `ENGINEERING_AGENT_DEVELOPMENT_STATUS.md` و`KIT_CHECK_RESULTS.md`.
+
 ---
 
 ## 1. ما تم تنفيذه

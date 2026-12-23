@@ -20,8 +20,9 @@
 | تخصصات أخرى | ⏸️ متوقفة | لا تطوير إضافي قبل نجاح التوافق الرسمي |
 | اختبارات محلية | ✅ ناجحة | `test_agent_loop`, `test_e2e_synthetic`, `test_cost_estimation` |
 | فحص بروتوكول محلي (بلومبينغ) | ✅ ناجح | Smoke + MCP + Cancel عبر `local_protocol_probe.py` خارج المستودع |
-| `kit check` على Windows | ✅ 8 مراحل PASS + `artifacts` WARN (`ready=false`) | بلومبينغ فقط؛ Run 8 على commit `8e2731a`؛ انظر `reports/KIT_CHECK_RESULTS.md` |
-| `kit check` رسمي على Linux | ❌ محجوب | WSL2 Ubuntu غير متاح + لا اعتماد نموذج حقيقي |
+| `kit check` على Windows (تاريخي) | ⚠️ 8 مراحل PASS + `artifacts` WARN (`ready=false`) | بلومبينغ فقط؛ Run 8 على commit `8e2731a` بنسخة معدّلة محلياً؛ انظر `reports/KIT_CHECK_RESULTS.md` |
+| `kit check` الرسمي على Linux (نظيف غير معدّل) | ⚠️ Plumbing Only: 8 مراحل PASS + `artifacts` WARN (`ready=false`) | Run L1 على `/root/entry-copy@efd9ff4` مع `/root/ple@40357c9` داخل Ubuntu-24.04 (mock proxy) |
+| `kit check` رسمي على Linux بنموذج حقيقي | ⏳ لم يُنفَّذ | البيئة جاهزة؛ يتطلب اعتماد نموذج حقيقي |
 | درجة رسمية | ❌ لم تُحصل | لا توجد نتائج رسمية |
 
 ## 2. حالة القبول
@@ -32,14 +33,15 @@
 - [x] Cancel خلال 10 ثوانٍ (محلياً)
 - [x] عدم استخدام `open()` على مسارات المهمة
 - [x] عدم قراءة `task.toml`/`instruction.md` محلياً
-- [ ] `kit check` رسمي على Linux دون تعديل
-- [ ] اعتماد نموذج حقيقي (`MODEL_BASE_URL`/`MODEL_API_KEY`)
+- [x] `kit check` الرسمي على Linux دون تعديل (Plumbing Only عبر mock proxy: Run L1، 8 مراحل PASS + `artifacts` WARN)
+- [ ] `kit check` رسمي على Linux بنموذج حقيقي
+- [ ] اعتماد نموذج حقيقي (`MODEL_BASE_URL`/`MODEL_API_KEY` أو model proxy)
 - [ ] `HF_TOKEN` ومهام dev الحقيقية
 - [ ] أول درجة رسمية
 
 ## 3. الخطوات التالية
 
 1. ~~حفظ نتيجة `kit check` Windows كدليل بلومبينغ.~~ ✅ Run 8 محفوظ في `reports/KIT_CHECK_RESULTS.md` (8 مراحل PASS، `artifacts` WARN، `ready=false`).
-2. إعادة تثبيت WSL2 Ubuntu أو استخدام خادم Linux لتشغيل kit الرسمي.
-3. توفير اعتماد نموذج حقيقي (بدون نداءات مدفوعة دون إذن).
-4. تشغيل `kit check` الرسمي ثم أول مهمة dev.
+2. ~~إعادة تثبيت WSL2 Ubuntu + تكامل Docker + استنساخ kit الرسمي النظيف + تشغيل kit الرسمي بلومبينغ.~~ ✅ تم: Ubuntu-24.04 على `F:\WSL\Ubuntu` + Docker Desktop 29.10.1 متكامل + `/root/ple@40357c9` نظيف؛ Run L1: 8 مراحل PASS + `artifacts` WARN (`ready=false`، plumbing only).
+3. توفير اعتماد نموذج حقيقي (بدون نداءات مدفوعة دون إذن صريح) وإعادة `kit check` الرسمي على Linux بنموذج حقيقي.
+4. ضبط `HF_TOKEN` وتشغيل أول مهمة dev عبر `eval/run.py` للحصول على أول درجة رسمية.
