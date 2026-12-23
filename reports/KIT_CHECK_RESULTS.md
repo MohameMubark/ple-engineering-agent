@@ -1,68 +1,93 @@
 # KIT_CHECK_RESULTS.md
 
 **المشروع:** `E:\claim\ple-engineering-agent`  
-**التاريخ:** 4 ديسمبر 2026  
-**الغرض:** نتائج التحقق من أداة PLE الرسمية (Kit Check)
+**التاريخ:** 23 ديسمبر 2026  
+**الغرض:** نتائج محاولات `kit check` — **تحذير: جميع النتائج أدناه بلومبينغ فقط (PLUMBING ONLY) وليست تقييماً رسمياً ولا درجة**
 
 ---
 
 ## 1. الحالة العامة
 
-| الفحص | الحالة | الملاحظات |
-|-------|-------|----------|
-| توفر مستودع kit ufficiale | ❌ غير متوفر | لم يتم استنساخ https://github.com/google-research/ple |
-| توفر وحدة Python `kit` | ❌ غير متاحة | `import kit` يفشل |
-| توفر Docker | ❌ غير متوفر | Docker Desktop غير مثبت |
-| توفر WSL2 | ⚠️ غير مؤكد | لم يتم الفحص على الجهاز |
-| توفر بيانات اعتماد modelo | ❌ غير مضبوطة | MODEL_BASE_URL / MODEL_API_KEY غير مضبوتين |
-| توفر HF_TOKEN | ❌ غير مضبوط | لا يمكن الوصول إلى مجموعة PLE |
-| تشغيل `kit validate` | ❌ غير قابل للتنفيذ | يحتاج kit + Docker + credentials |
-| تشغيل `kit check` | ❌ غير قابل للتنفيذ | يحتاج kit + Docker + credentials |
+> **تنبيه مهم:** `kit` الرسمي مصمم لـ Linux. شُغّل هنا على Windows باستخدام نسخة معدّلة محلياً في `C:\Users\El_Bostan\work\ple` (تعديلات توافق Windows في `fcntl`/`posixpath`/`signal_stub`/`stack.py`) ومع **mock OpenAI-compatible proxy** محلي (منفذ 4000) وليس نموذجاً حقيقياً. لذلك النتائج تثبت سلامة السباكة (plumbing) فقط ولا تُعدّ تحققاً رسمياً ولا تُنتج درجة.
+
+| العنصر | الحالة |
+|-------|--------|
+| Docker Desktop | ✅ 29.10.1 يعمل |
+| `python:3.12-slim` | ✅ مسحوبة |
+| builder image | ✅ `plebench-builder:5f1332de50594db5` |
+| نموذج حقيقي | ❌ mock proxy محلي (بلومبينغ فقط) |
+| `HF_TOKEN` / مهام dev | ❌ غير متوفر |
+| WSL2 Ubuntu / Linux رسمي | ❌ غير متاح حالياً |
+| درجة رسمية | ❌ لم تُحصل |
 
 ---
 
-## 2. نتائج الفحوصات المحلية التي تم تنفيذها
+## 2. سجل المحاولات
 
-| الفحص | النتيجة | التفاصيل |
-|-------|--------|----------|
-| استيراد جميع وحدات Python | ✅ ناجحة | جميع الوحدات تستورد دون أخطاء |
-| اختبار دوال تقدير التكاليف | ✅ ناجحة | 4 دوال تعمل على بيانات تخليقية |
-| اختبار حلقة الوكيل (Agent Loop) | ✅ ناجحة | ينتج مخرجات وتمر بالمراجعة المستقلة |
-| اختبار end-to-end التخليقي | ✅ ناجح | 3 مخرجات (md, json, docx) toutes منتجة ومוכנה |
-| اختبار مخطط الإرسال (submission.yaml) | ✅ صالح | يتبع المخطط الرسمي (env Mapping) |
-| اختبار بروتوكول WebSocket | ✅ ناجح | done/error/cancel/log/usage مدعومة |
-| فحص ما قبل التشغيل (preflight) | ✅ يعمل | يوثق المعوقات بدقة |
+| المحاولة | النتيجة | التفاصيل |
+|----------|---------|----------|
+| 1 | ❌ build fail | فشل تنزيل `pydantic-core` (DNS مؤقت داخل builder) |
+| 2 | ❌ build fail | فشل تنزيل `ifcopenshell` (52.4 MiB، DNS مؤقت)؛ بعده أُزيلت `ifcopenshell` الاختيارية من `requirements.txt` |
+| 3 | ⚠️ build pass ثم `kit` fail | `bundle 144 MiB, built in 245 s; image plebench-serve:e53b543437e1080d`؛ ثم `OSError: [WinError 10038]` من `select.select` على pipe في `stack._wait_for_egress` (مشكلة Windows فقط)؛ أُصلح بقراءة pipe في خيط منفصل |
+| 3-تشخيصي | ✅ serve stages pass | تشغيل `Checker._serve` مباشرة على الصورة المبنية: model/listen/smoke/mcp/cancel كلها PASS (mock proxy) |
+| 4 | ⏳ التشغيل النهائي | `kit check` كامل على شجرة git نظيفة (تفاصيل القسم 3) |
 
 ---
 
-## 3. المعوقات التي تمنع Kit Check الرسمي
+## 3. نتائج المحاولة النهائية (Run 4 — بلومبينغ فقط)
 
-| المعوق | التفاصيل | الحل المطلوب |
-|--------|----------|------------|
-| عدم توفر kit offizielle | لم يتم استنساخ المستودع | `git clone https://github.com/google-research/ple` |
-| عدم توفر Docker | Docker Desktop غير مثبت | تثبيت Docker Desktop مع WSL2 |
-| عدم توفر بيانات اعتماد modelo | MODEL_BASE_URL / MODEL_API_KEY غير مضبوط | الحصول على URL و Key من مسؤول النموذج |
-| عدم توفر HF_TOKEN | لا يمكن الوصول إلى مجموعة PLE | طلب الوصول على Hugging Face |
-| موقع المشروع على E: (Windows) | تحذير من مشاكل WSL2 | نقل المشروع إلى دليل Linux في WSL2 |
-| RAM 12 GB (أقل من 16.25 GB مطلوب) | قد لا يكفي لمجموعة المهام كاملة | تشغيل المهام واحدة بواحدة، أو استخدام خادم سحابي |
+**الأمر:**
+
+```powershell
+cd C:\Users\El_Bostan\work\ple
+uv run python -c "import sys; sys.path.insert(0,'C:/Users/El_Bostan/work/ple'); import signal_stub; from kit import check; sys.exit(check.check('E:/claim/ple-engineering-agent', None, 'E:/claim/local.env', cancel_test=True))"
+```
+
+| المرحلة | الحالة | التفاصيل |
+|---------|--------|----------|
+| submission.yaml | PASS | `ple-engineering-agent: google-cloud/gemini-4-argon, egress none` |
+| files | (يُحدَّث بعد التشغيل) | مستودع Git محلي مع commit، بدون secrets |
+| build | (يُحدَّث) | |
+| model | (يُحدَّث) | |
+| listen | (يُحدَّث) | |
+| smoke | (يُحدَّث) | |
+| mcp | (يُحدَّث) | |
+| cancel | (يُحدَّث) | |
+| artifacts | (يُحدَّث) | |
+
+`ready`: (يُحدَّث)
 
 ---
 
-## 4. متطلبات ما قبل التشغيل الرسمي
+## 4. نتائج التشخيص المباشر المؤكدة (نفس الصورة، قبل المحاولة النهائية)
 
-قبل تشغيل أي أمر من أوامر kit، يجب:
+من تشغيل `E:\claim\test_harness\debug_kit_serve.py` (خارج المستودع) على الصورة `plebench-serve:e53b543437e1080d` مع mock proxy:
 
-1. تثبيت Docker Desktop مع WSL2 وتخصيص 6+ نوى CPU، 16.25+ GB RAM، 10+ GB قرص.
-2. استنساخ مستودع PLE: `git clone https://github.com/google-research/ple`.
-3. نقل المشروع إلى دليل Linux في WSL2 (تحت `~`، ليس `/mnt/c`).
-4. إعداد `local.env` ببيانات الاعتماد: MODEL_BASE_URL, MODEL_API_KEY, MODEL_NAME, MODEL_API, HF_TOKEN.
-5. تشغيل `uv run python -m kit validate ../ple-engineering-agent` للتحقق من النموذج.
-6. تشغيل `uv run python -m kit check ../ple-engineering-agent --env-file local.env` للتحقق من التوافق.
+| المرحلة | الحالة | التفاصيل |
+|---------|--------|----------|
+| model | ✅ PASS | `Gemini 4 Argon answered in 0.1 s through the egress proxy` |
+| listen | ✅ PASS | `websocket accepted 4 s after start` |
+| smoke | ✅ PASS | `hello.txt written, done in 4 s with 2 request(s), 1706 in / 61 out tokens` |
+| mcp | ✅ PASS | `mcp.txt written, done in 7 s with 6 request(s), 2756 in / 102 out tokens` |
+| cancel | ✅ PASS | `done within 10 s of the cancel` |
+
+هذه النتائج **PLUMBING ONLY**: النموذج mock يرد بقواعد ثابتة ولا يمثل تقييماً هندسياً.
 
 ---
 
-## 5. النتيجة النهائية
+## 5. لماذا لا تُعد هذه نتيجة رسمية؟
 
-**Kit Check لم يتم تشغيله بعد.** جميع الفحوصات الرسمية محجوبة بسبب عدم توفر Docker، kit offizielle، وبيانات الاعتماد. الفحوصات المحلية جميعها ناجحة.
+1. `kit` المستخدم معدّل لتوافق Windows وليس نسخة Linux الرسمية النظيفة.
+2. النموذج المستخدم هو mock proxy وليس `google-cloud/gemini-4-argon` الحقيقي.
+3. لا توجد درجة تقييم ولا مهام dev حقيقية (`HF_TOKEN` غير متوفر).
+4. وفق التعليمات، لا يمكن الإعلان عن جاهزية المنافسة أو وجود درجة رسمية إلا بعد نجاح `kit check` على Linux رسمي وبيانات اعتماد حقيقية.
 
-لا يمكن الإعلان عن جاهزية المنافسة حتى ينجح `kit check` ويولد التقييم الرسمي المخرجات المطلوبة.
+---
+
+## 6. الخطوات المطلوبة للتحقق الرسمي
+
+1. توفير مساحة على C: (حالياً ~2.5 GB) وإعادة تثبيت WSL2 Ubuntu، أو استخدام خادم Linux.
+2. استنساخ `google-research/ple` دون تعديلات على Linux.
+3. إعداد `local.env` ببيانات نموذج حقيقية (خارج المستودع).
+4. تشغيل `uv run python -m kit check ../ple-engineering-agent --env-file local.env --cancel-test`.
+5. تشغيل أول مهمة dev عبر `eval/run.py` للحصول على أول درجة رسمية.

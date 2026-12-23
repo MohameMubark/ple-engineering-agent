@@ -119,4 +119,4 @@
 | `HF_TOKEN` ومهام dev الحقيقية | عالية | الوصول إلى مجموعة PLE |
 | أول درجة رسمية | حرجة | تشغيل مهمة dev واحدة عبر runner الرسمي |
 | `ifcopenshell` غير مثبت في المتطلبات الأساسية | متوسطة | مثبت اختيارياً عند الحاجة (أُزيل من `requirements.txt` لتقليل مخاطر الشبكة) |
-| git repository/commit | متوسطة | `git init` + commit محلي لإزالة تحذير `no-git` (بدون push) |
+| ~~git repository/commit~~ | ✅ مكتمل | `git init` + commit محلي لإزالة تحذير `no-git` (بدون push) |
