@@ -69,6 +69,8 @@ uv run python eval/run.py ../ple-engineering-agent \
 
 ## Development Status
 
+> Independent evidence-based tracking: [`ENGINEERING_AGENT_DEVELOPMENT_STATUS.md`](ENGINEERING_AGENT_DEVELOPMENT_STATUS.md) — separates Infrastructure Tests, Real Model Tests, Engineering Task Tests, and Official Grading Results. A phase is considered successful only with actual run evidence.
+
 | Phase | Status |
 |-------|--------|
 | V0.1 — Basic agent | ✅ Complete |
