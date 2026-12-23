@@ -86,7 +86,7 @@ uv run python -c "import sys; sys.path.insert(0,'C:/Users/El_Bostan/work/ple'); 
 
 ## 6. الخطوات المطلوبة للتحقق الرسمي
 
-1. توفير مساحة على C: (حالياً ~2.5 GB) وإعادة تثبيت WSL2 Ubuntu، أو استخدام خادم Linux.
+1. توفير مساحة كافية على C: (~8.8 GB متاحة وقت الكتابة) وإعادة تثبيت WSL2 Ubuntu، أو استخدام خادم Linux.
 2. استنساخ `google-research/ple` دون تعديلات على Linux.
 3. إعداد `local.env` ببيانات نموذج حقيقية (خارج المستودع).
 4. تشغيل `uv run python -m kit check ../ple-engineering-agent --env-file local.env --cancel-test`.
