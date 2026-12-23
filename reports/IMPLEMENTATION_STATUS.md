@@ -1,0 +1,69 @@
+# IMPLEMENTATION_STATUS.md
+
+**المشروع:** `E:\claim\ple-engineering-agent`  
+**التاريخ:** 23 ديسمبر 2026  
+**الإصدار الحالي:** V0.3 — بروتوكول PLE الرسمي عبر `taskbridge` + أدوات ديناميكية
+
+---
+
+## 1. نظرة عامة على التقدم
+
+| المكون | الحالة | ملاحظات |
+|--------|--------|---------|
+| نموذج الإرسال (`submission.yaml`) | ✅ مكتمل | المخطط الرسمي: `name`, `model_api`, `install`, `serve`, `env` (Mapping) |
+| خادم WebSocket (`serve.py`) | ✅ مكتمل | يستخدم `taskbridge.run(handle_session)` الرسمي ويستمع على `0.0.0.0:$PORT` |
+| مساعد البروتوكول (`taskbridge.py`) | ✅ مكتمل | منسوخ من `sample_submissions/taskbridge.py` (Apache-2.0) |
+| وكيل الهندسة (`ple_agent.py`) | ✅ مكتمل | `PLEEngineeringAgent.run(session)` — حلقة model-driven تعتمد على `Session` فقط |
+| عميل النموذج (`ModelClient`) | ✅ مكتمل (يحتاج اعتماداً حقيقياً) | `AsyncOpenAI` مع `MODEL_BASE_URL`/`MODEL_API_KEY`/`MODEL_NAME`؛ محاولتان لكل نداء؛ لا يوجد fallback heuristic بدون اعتماد |
+| الأدوات المدمجة | ✅ 12 أداة | `exec`, `read_file`, `write_file`, `produce_deliverable`, `excel_reader`, `pdf_reader`, `word_reader`, `email_reader`, `cad_reader`, `word_generator`, `calculator`, `cost_estimation` |
+| أدوات MCP الديناميكية | ✅ مكتوبة ومختبرة محلياً | تسجيل `{server}__{tool}` (≤64 حرفاً) عبر `taskbridge.MCPClient` واكتشافه من `task.mcp_servers` |
+| التحقق من المخرجات | ✅ مكتمل | إعادة قراءة الملفات عبر البروتوكول، فحص عدم الفراغ، والتحقق من `qty*rate==total` في مخرجات التكاليف |
+| قراءة الملفات من Task Container | ✅ مكتمل | تُنسخ الملفات إلى ذاكرة مؤقتة محلية عبر `session.exec` + `session.read_result` |
+| كتابة المخرجات | ✅ مكتمل | عبر `session.write_file` فقط (لا كتابة مباشرة على مسارات المهمة من الـ harness) |
+| الإلغاء (`cancel`) | ✅ مكتمل | `taskbridge` يرسل `done` فوراً عند الإلغاء؛ الوكيل يعيد ملخصاً يوضح الإيقاف المبكر |
+| اختبارات محلية | ✅ ناجحة | `test_agent_loop`, `test_e2e_synthetic`, `test_cost_estimation` + فحص بروتوكول محلي بدون Docker |
+| تقارير | ✅ محدثة | جميع ملفات `reports/` أعيد كتابتها لتطابق التنفيذ الحالي |
+| التحقق الرسمي على Linux | ⏳ محجوب | يحتاج WSL2 Ubuntu سليماً أو خادم Linux + اعتماد نموذج حقيقي |
+| درجة رسمية | ❌ لم تُحصل بعد | لا يوجد تقييم رسمي حتى الآن |
+
+---
+
+## 2. سجل الإصدارات (Version History)
+
+| الإصدار | التاريخ | التطوير | الحالة | الدرجة الرسمية |
+|---------|--------|---------|--------|----------------|
+| V0.1 | — | الوكيل الأساسي | ✅ مكتمل | لم تُقَس |
+| V0.2 | 4 ديسمبر 2026 | أدوات المستندات والمقايسات | ✅ مكتمل | لم تُقَس |
+| V0.3 | 23 ديسمبر 2026 | إعادة بناء البروتوكول على `taskbridge` الرسمي + MCP + تحقق + اختبارات بلومبينغ | ✅ مكتمل | لم تُقَس |
+| V0.4 | مخطط | تخصصات هندسية إضافية (Civil وغيرها) | ⏸️ متوقف | لا يُبدأ قبل نجاح التوافق الرسمي |
+| V1.0 | مخطط | النسخة النهائية المحسنة | ⏳ مخطط | لم تُقَس |
+
+---
+
+## 3. معايير القبول الحالية
+
+| المعيار | الحالة | الدليل |
+|---------|--------|--------|
+| `submission.yaml` صالح حسب المخطط الرسمي | ✅ | `[PASS] submission.yaml` من kit check |
+| البروتوكول الرسمي (v1) عبر WebSocket | ✅ | `taskbridge.py` + `serve.py` + نجاح `local_protocol_probe.py` |
+| رسائل `exec`/`read_file`/`write_file`/`http` | ✅ | تُرسل عبر `Session.request` في `taskbridge` |
+| رسائل `log`/`usage`/`done`/`error` | ✅ | يديرها `taskbridge` + `session.log`/`session.usage` |
+| MCP Discovery + استدعاء أداة | ✅ (محلياً) | فحص البروتوكول المحلي: `http=4`, `mcp.txt == MCP-...` |
+| Cancel خلال فترة السماح (10 ثوانٍ) | ✅ (محلياً) | فحص البروتوكول المحلي: `done_after_cancel=True` |
+| عدم استخدام `open()` على مسارات المهمة | ✅ | جميع عمليات الملفات تمر عبر `session.exec`/`read_file`/`write_file` |
+| عدم قراءة `task.toml`/`instruction.md` محلياً | ✅ | التعليمات تأتي فقط من رسالة `task` الأولى |
+| اختبارات محلية ناجحة | ✅ | انظر `TEST_RESULTS.md` |
+| `kit check` كامل على بيئة Linux رسمية | ⏳ | Windows-hosted kit check هو بلومبينغ فقط؛ WSL2 المحلي غير متاح |
+| اعتماد نموذج حقيقي (`MODEL_BASE_URL`/`MODEL_API_KEY`) | ❌ | `local.env` يحتوي قيماً مؤقتة تشير إلى mock proxy |
+| `HF_TOKEN` لمجموعة PLE | ❌ | غير متوفر؛ لم تُشغَّل مهام dev الحقيقية |
+| أول درجة تقييم رسمية | ❌ | لم تُحصل بعد |
+
+---
+
+## 4. الخطوات التالية الفورية
+
+1. إكمال/حفظ نتيجة `kit check` الأخيرة على Windows كدليل بلومبينغ فقط.
+2. إعادة تثبيت WSL2 Ubuntu (أو توفير خادم Linux) لتشغيل kit الرسمي دون تعديلات.
+3. توفير اعتماد نموذج حقيقي (`MODEL_BASE_URL`, `MODEL_API_KEY`) — لا تُجرى نداءات مدفوعة دون إذن صريح.
+4. تشغيل `kit check` الرسمي على Linux ثم أول مهمة dev للحصول على درجة رسمية.
+5. عدم البدء في تطوير تخصصات هندسية إضافية قبل نجاح التوافق الرسمي.

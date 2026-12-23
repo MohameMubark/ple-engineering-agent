@@ -1,0 +1,58 @@
+# PLE Engineering Agent — .gitignore
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+parts/
+var/
+sdist/
+wheelhouse/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# Environment variables (secrets — NEVER commit)
+.env
+local.env
+*.env
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# PLE artifacts (generated at runtime)
+artifacts/**
+runs/**
+*.tar.gz
+
+# Data
+*.xlsx
+*.pdf
+*.ifc
+*.zip
+
+# Local synthetic test outputs (recreated by tests)
+tests/synthetic_task/
+tests/synthetic_e2e/

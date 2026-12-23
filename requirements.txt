@@ -1,0 +1,20 @@
+# PLE Engineering Agent — General Purpose
+# Runtime dependencies for serve.py / ple_agent.py (installed by the kit build)
+
+# Model client / protocol
+openai>=1.0
+websockets>=13.0
+pydantic>=2.0
+
+# Document intelligence
+pdfplumber>=0.11
+python-docx>=1.1
+openpyxl>=3.1
+
+# CAD / BIM: ifcopenshell is optional at runtime (cad_reader reports an error
+# if unavailable). It is intentionally NOT installed here because the ~52 MB
+# wheel made the kit's builder download unreliable; install it separately when
+# IFC parsing is needed.
+
+# Unit-aware calculations
+pint>=0.23

@@ -1,0 +1,17 @@
+# PLE Competition Submission Manifest
+name: ple-engineering-agent
+model_api: google-cloud/gemini-4-argon
+
+# Install command: create venv and install dependencies
+install: >-
+  uv venv --python 3.12 /opt/harness/venv
+  && uv pip install
+  --python /opt/harness/venv/bin/python
+  -r {src}/requirements.txt
+
+# Serve command: start the WebSocket server on 0.0.0.0:$PORT
+serve: /opt/harness/venv/bin/python {src}/serve.py
+
+# Non-secret environment settings for the harness (mapping, not list)
+env:
+  LOG_LEVEL: "info"
