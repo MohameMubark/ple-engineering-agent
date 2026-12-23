@@ -17,7 +17,7 @@
 | Cancel test | ✅ مكتمل محلياً | فحص البروتوكول المحلي: `done_after_cancel=True` |
 | اختبارات محلية | ✅ ناجحة | agent_loop + e2e_synthetic + cost_estimation |
 | فحص بروتوكول محلي بدون Docker | ✅ ناجح | Smoke + MCP + Cancel (PLUMBING ONLY) |
-| `kit check` (Windows-hosted) | ⚠️ بلومبينغ فقط | انظر `KIT_CHECK_RESULTS.md` |
+| `kit check` (Windows-hosted) | ✅ 8 مراحل PASS + `artifacts` WARN | بلومبينغ فقط؛ Run 8 على commit `8e2731a`؛ `ready=false` لغياب dev-set؛ انظر `KIT_CHECK_RESULTS.md` |
 | `kit check` رسمي على Linux | ❌ محجوب | WSL2 Ubuntu غير متاح |
 | أول درجة رسمية | ❌ لم تُحصل | يتطلب نموذجاً حقيقياً وبيانات dev |
 
@@ -103,7 +103,7 @@ env:
 
 ## 6. الخطوة التالية
 
-1. حفظ نتيجة `kit check` على Windows كدليل بلومبينغ (وليست رسمية).
+1. ~~حفظ نتيجة `kit check` على Windows كدليل بلومبينغ (وليست رسمية).~~ ✅ Run 8 محفوظ في `KIT_CHECK_RESULTS.md`.
 2. توفير بيئة Linux/WSL2 واعتماد نموذج حقيقي.
 3. تشغيل `uv run python -m kit check ../ple-engineering-agent --env-file local.env` على Linux رسمي.
 4. تشغيل أول مهمة dev عبر `eval/run.py` للحصول على أول درجة رسمية.

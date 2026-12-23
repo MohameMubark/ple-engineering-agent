@@ -20,7 +20,7 @@
 | تخصصات أخرى | ⏸️ متوقفة | لا تطوير إضافي قبل نجاح التوافق الرسمي |
 | اختبارات محلية | ✅ ناجحة | `test_agent_loop`, `test_e2e_synthetic`, `test_cost_estimation` |
 | فحص بروتوكول محلي (بلومبينغ) | ✅ ناجح | Smoke + MCP + Cancel عبر `local_protocol_probe.py` خارج المستودع |
-| `kit check` على Windows | ⚠️ بلومبينغ فقط | انظر `reports/KIT_CHECK_RESULTS.md` |
+| `kit check` على Windows | ✅ 8 مراحل PASS + `artifacts` WARN (`ready=false`) | بلومبينغ فقط؛ Run 8 على commit `8e2731a`؛ انظر `reports/KIT_CHECK_RESULTS.md` |
 | `kit check` رسمي على Linux | ❌ محجوب | WSL2 Ubuntu غير متاح + لا اعتماد نموذج حقيقي |
 | درجة رسمية | ❌ لم تُحصل | لا توجد نتائج رسمية |
 
@@ -39,7 +39,7 @@
 
 ## 3. الخطوات التالية
 
-1. حفظ نتيجة `kit check` Windows كدليل بلومبينغ.
+1. ~~حفظ نتيجة `kit check` Windows كدليل بلومبينغ.~~ ✅ Run 8 محفوظ في `reports/KIT_CHECK_RESULTS.md` (8 مراحل PASS، `artifacts` WARN، `ready=false`).
 2. إعادة تثبيت WSL2 Ubuntu أو استخدام خادم Linux لتشغيل kit الرسمي.
 3. توفير اعتماد نموذج حقيقي (بدون نداءات مدفوعة دون إذن).
 4. تشغيل `kit check` الرسمي ثم أول مهمة dev.

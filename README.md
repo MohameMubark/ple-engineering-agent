@@ -77,7 +77,7 @@ uv run python eval/run.py ../ple-engineering-agent \
 | V0.4 — Additional engineering specialists | ⏸️ On hold until official compatibility succeeds |
 | V1.0 — Final optimized version | 📋 Planned |
 
-**No official score yet.** Windows-hosted `kit check` results are plumbing-only (Windows-patched kit + mock model proxy) and are not equivalent to official Linux validation with a real model. See `reports/KIT_CHECK_RESULTS.md` and `reports/BLOCKERS.md`.
+**No official score yet.** Latest Windows-hosted `kit check` (Run 8, commit `8e2731a`): `submission.yaml`, `files`, `build`, `model`, `listen`, `smoke`, `mcp`, `cancel` all PASS; `artifacts` WARN (no dev-set artifacts) and `ready=false`. These results are plumbing-only (Windows-patched kit + mock model proxy) and are not equivalent to official Linux validation with a real model. See `reports/KIT_CHECK_RESULTS.md` and `reports/BLOCKERS.md`.
 
 ## Competition Compliance
 

@@ -12,7 +12,7 @@
 |---|--------|--------|--------------|
 | B1 | WSL2 Ubuntu غير متاح/تالف على الجهاز | لا يمكن تشغيل kit الرسمي دون تعديلات على Linux | إعادة تثبيت WSL2 Ubuntu (مع مساحة على C:) أو استخدام خادم Linux |
 | B2 | اعتماد نموذج حقيقي غير متوفر | `local.env` يحتوي قيماً مؤقتة لـ mock proxy | توفير `MODEL_PROXY_URL`/`MODEL_PROXY_KEY` الرسميين أو `MODEL_BASE_URL`/`MODEL_API_KEY` حقيقيين |
-| B3 | `HF_TOKEN` غير مضبوط | لا يمكن تحميل مجموعة PLE ومهام dev | طلب الوصول إلى Hugging Face وضبط `HF_TOKEN` خارج المستودع |
+| B3 | `HF_TOKEN` غير مضبوط | لا يمكن تحميل مجموعة PLE ومهام dev؛ لذلك مرحلة `artifacts` في `kit check` تبقى WARN و`ready=false` | طلب الوصول إلى Hugging Face وضبط `HF_TOKEN` خارج المستودع |
 | B4 | لم تُشغَّل أي مهمة dev رسمية | لا توجد درجة رسمية | تشغيل `eval/run.py` بعد حل B1–B3 |
 | B5 | `kit check` الرسمي لم يُنفَّذ على Linux دون تعديل | نتائج Windows بلومبينغ فقط | تشغيل kit الرسمي على WSL2 Ubuntu نظيف |
 
@@ -52,7 +52,7 @@
 
 ## 5. مسار الحل المقترح
 
-1. **فوري:** حفظ نتيجة `kit check` الأخيرة على Windows كدليل بلومبينغ + `git init` وcommit محلي.
+1. ~~**فوري:** حفظ نتيجة `kit check` الأخيرة على Windows كدليل بلومبينغ + `git init` وcommit محلي.~~ ✅ تم: Run 8 — كل المراحل القابلة للتشغيل PASS و`artifacts` WARN (`ready=false`)، موثّق في `KIT_CHECK_RESULTS.md`.
 2. **البيئة:** إعادة تثبيت WSL2 Ubuntu عند توفر مساحة على C: (~5 GB حالياً) واستخدام Docker Desktop WSL integration (بدون تشغيل `dockerd` داخل WSL).
 3. **الاعتماد:** الحصول على model proxy رسمي أو Vertex AI credentials؛ عدم إجراء نداءات مدفوعة دون إذن صريح.
 4. **التحقق:** تشغيل `kit check` الرسمي ثم `eval/run.py --tasks <single-task>` للحصول على أول درجة رسمية.

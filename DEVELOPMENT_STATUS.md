@@ -22,7 +22,7 @@
 |--------|--------|
 | اختبارات محلية تخليقية (agent loop / e2e / cost) | ✅ ناجحة |
 | فحص بروتوكول محلي بدون Docker (Smoke + MCP + Cancel) | ✅ ناجح (PLUMBING ONLY) |
-| `kit check` على Windows (kit معدّل + mock proxy) | ⚠️ انظر `reports/KIT_CHECK_RESULTS.md` — بلومبينغ فقط |
+| `kit check` على Windows (kit معدّل + mock proxy) | ✅ 8 مراحل PASS + `artifacts` WARN (`ready=false`) — بلومبينغ فقط؛ انظر `reports/KIT_CHECK_RESULTS.md` |
 | `kit check` رسمي على Linux + نموذج حقيقي | ❌ محجوب (WSL2 + credentials) |
 | درجة رسمية | ❌ لم تُحصل |
 

@@ -53,6 +53,7 @@
 | عدم استخدام `open()` على مسارات المهمة | ✅ | جميع عمليات الملفات تمر عبر `session.exec`/`read_file`/`write_file` |
 | عدم قراءة `task.toml`/`instruction.md` محلياً | ✅ | التعليمات تأتي فقط من رسالة `task` الأولى |
 | اختبارات محلية ناجحة | ✅ | انظر `TEST_RESULTS.md` |
+| `kit check` (Windows-hosted، بلومبينغ فقط) | ✅ 8 مراحل PASS + `artifacts` WARN | Run 8 على commit `8e2731a`: submission.yaml/files/build/model/listen/smoke/mcp/cancel PASS؛ `artifacts` WARN لغياب dev-set؛ `ready=false` |
 | `kit check` كامل على بيئة Linux رسمية | ⏳ | Windows-hosted kit check هو بلومبينغ فقط؛ WSL2 المحلي غير متاح |
 | اعتماد نموذج حقيقي (`MODEL_BASE_URL`/`MODEL_API_KEY`) | ❌ | `local.env` يحتوي قيماً مؤقتة تشير إلى mock proxy |
 | `HF_TOKEN` لمجموعة PLE | ❌ | غير متوفر؛ لم تُشغَّل مهام dev الحقيقية |
@@ -62,7 +63,7 @@
 
 ## 4. الخطوات التالية الفورية
 
-1. إكمال/حفظ نتيجة `kit check` الأخيرة على Windows كدليل بلومبينغ فقط.
+1. ~~إكمال/حفظ نتيجة `kit check` الأخيرة على Windows كدليل بلومبينغ فقط.~~ ✅ تم حفظ Run 8 في `KIT_CHECK_RESULTS.md` (كل المراحل القابلة للتشغيل PASS، `artifacts` WARN، `ready=false`).
 2. إعادة تثبيت WSL2 Ubuntu (أو توفير خادم Linux) لتشغيل kit الرسمي دون تعديلات.
 3. توفير اعتماد نموذج حقيقي (`MODEL_BASE_URL`, `MODEL_API_KEY`) — لا تُجرى نداءات مدفوعة دون إذن صريح.
 4. تشغيل `kit check` الرسمي على Linux ثم أول مهمة dev للحصول على درجة رسمية.

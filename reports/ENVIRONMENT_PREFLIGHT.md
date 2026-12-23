@@ -71,9 +71,9 @@
 
 | العنصر | الحالة | ملاحظات |
 |-------|--------|---------|
-| مستودع google-research/ple | ✅ مستنسخ في `C:\Users\El_Bostan\work\ple` | نسخة معدّلة لتوافق Windows (`fcntl`/`posixpath`/`signal_stub` وإصلاحات `build.py`) |
+| مستودع google-research/ple | ✅ مستنسخ في `C:\Users\El_Bostan\work\ple` | نسخة معدّلة لتوافق Windows (`fcntl`/`posixpath`/`signal_stub` وإصلاحات `build.py`/`stack.py`/`artifacts.py`/`capture.py`) |
 | وحدة `kit` | ✅ قابلة للاستيراد عبر `uv run` و`PYTHONPATH` | يحتاج `signal_stub.py` على Windows |
-| `kit check` | ⚠️ يعمل على Windows (بلومبينغ فقط) | النتائج في `KIT_CHECK_RESULTS.md` |
+| `kit check` | ⚠️ يعمل على Windows (بلومبينغ فقط) | Run 8 على commit `8e2731a`: 8 مراحل PASS و`artifacts` WARN (`ready=false`)؛ التفاصيل في `KIT_CHECK_RESULTS.md` |
 | `kit check` الرسمي على Linux | ❌ محجوب | يتطلب WSL2 Ubuntu أو خادم Linux |
 
 ---
