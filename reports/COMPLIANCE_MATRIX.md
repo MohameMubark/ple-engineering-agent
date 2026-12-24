@@ -1,7 +1,7 @@
 # COMPLIANCE_MATRIX.md
 
 **المشروع:** `E:\claim\ple-engineering-agent`  
-**التاريخ:** 23 ديسمبر 2026  
+**التاريخ:** 24 ديسمبر 2026  
 **المعايير:** توثيق PLE الرسمي (`docs/protocol.md`، مخطط `submission.yaml`، `sample_submissions/taskbridge.py`)
 
 ---
@@ -94,7 +94,7 @@
 | عدم وجود أسرار في المستودع | ✅ | `local.env.example` فقط؛ `local.env` خارج المستودع |
 | عدم طباعة/التزام المفاتيح | ✅ | لا تُطبع قيم `MODEL_API_KEY` أو الأسرار |
 | تقييم آمن للتعبيرات | ✅ | `calculator` بدون `eval()` غير مقيد |
-| عزل mock proxy عن المستودع | ✅ | يعمل من `E:\claim\test_harness\` خارج المستودع |
+| عزل mock proxy عن المستودع | ✅ | يعمل خارج المستودع (`/home/mubark/ple_test_harness/` على الخادم و`E:\claim\test_harness\` محلياً) |
 | عدم استخدام أدوات خارجية غير مصرح بها | ✅ | لا web search ولا اتصالات خارجية إلا عبر MCP/HTTP الرسمي |
 
 ---
@@ -114,9 +114,10 @@
 
 | الفجوة | الأولوية | الإجراء المطلوب |
 |-------|---------|----------------|
-| `kit check` رسمي على Linux غير معدّل | حرجة | إعادة تثبيت WSL2 Ubuntu أو خادم Linux وتشغيل kit الرسمي |
-| اعتماد نموذج حقيقي | حرجة | `MODEL_BASE_URL` + `MODEL_API_KEY` من Vertex AI/model proxy الرسمي |
+| `kit check` رسمي على خادم Ubuntu Server بنموذج حقيقي | حرجة | تشغيل `kit check` على `mubark` ببيانات اعتماد نموذج حقيقية في `/home/mubark/local.env` (بيئة mock/plumbing نجحت في Run S1) |
+| اعتماد نموذج حقيقي | حرجة | `MODEL_BASE_URL` + `MODEL_API_KEY` من Vertex AI/model proxy الرسمي (بإذن صريح للنداءات المدفوعة) |
 | `HF_TOKEN` ومهام dev الحقيقية | عالية | الوصول إلى مجموعة PLE |
 | أول درجة رسمية | حرجة | تشغيل مهمة dev واحدة عبر runner الرسمي |
+| كلمة مرور الخادم ضعيفة ومُشاركة في المحادثة | عالية | تدوير كلمة المرور وإعداد مفتاح SSH |
 | `ifcopenshell` غير مثبت في المتطلبات الأساسية | متوسطة | مثبت اختيارياً عند الحاجة (أُزيل من `requirements.txt` لتقليل مخاطر الشبكة) |
-| ~~git repository/commit~~ | ✅ مكتمل | `git init` + commit محلي لإزالة تحذير `no-git` (بدون push) |
+| ~~git repository/commit~~ | ✅ مكتمل | `git init` + commits؛ المستودع منشور خاص على GitHub `MohameMubark/ple-engineering-agent` (50 ملفاً، `main@84a809d`) |

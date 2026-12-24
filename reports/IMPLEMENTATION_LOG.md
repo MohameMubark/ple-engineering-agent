@@ -1,10 +1,10 @@
 # IMPLEMENTATION_LOG.md
 
 **المشروع:** `E:\claim\ple-engineering-agent`  
-**التاريخ:** 23 ديسمبر 2026  
+**التاريخ:** 24 ديسمبر 2026  
 **الغرض:** سجل تنفيذ المرحلة 2.1/2.2 — التوافق الرسمي والبروتوكول
 
-> **تحديث لاحق (23 Dec 2026):** بيئة Linux الرسمية أصبحت جاهزة (WSL2 Ubuntu-24.04 + Docker Desktop 29.10.1 + `/root/ple@40357c9` نظيف)، و`kit check` الرسمي غير المعدّل نجح بلومبينغ (Run L1: 8 مراحل PASS + `artifacts` WARN، `ready=false`). ما يلي سجل تاريخي للمرحلة 2.1/2.2؛ الحالة الحالية في `ENGINEERING_AGENT_DEVELOPMENT_STATUS.md` و`KIT_CHECK_RESULTS.md`.
+> **تحديث لاحق (24 Dec 2026):** البيئة الرسمية الأساسية أصبحت **خادم Ubuntu Server مستقل** `mubark` (Ubuntu 26.04.1 LTS، Docker 29.1.3، `uv 0.14.0`، `/home/mubark/ple@40357c9` نظيف)، و`kit check` الرسمي غير المعدّل نجح بلومبينغ (Run S1: 8 مراحل PASS + `artifacts` WARN، `ready=false`، `KIT_EXIT=0`). بيئة WSL2 Ubuntu + Docker Desktop تبقى دليلاً سابقاً (Run L1). ما يلي سجل تاريخي للمرحلة 2.1/2.2؛ الحالة الحالية في `ENGINEERING_AGENT_DEVELOPMENT_STATUS.md` و`KIT_CHECK_RESULTS.md`.
 
 ---
 

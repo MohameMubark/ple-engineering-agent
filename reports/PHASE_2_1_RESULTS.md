@@ -1,11 +1,11 @@
 # PHASE_2_1_RESULTS.md
 
 **المشروع:** `E:\claim\ple-engineering-agent`  
-**التاريخ:** 23 ديسمبر 2026  
+**التاريخ:** 24 ديسمبر 2026  
 **المرحلة:** Phase 2.1/2.2 — Official Compatibility and Execution  
-**الحالة:** التعديلات البرمجية والتحقق المحلي مكتملة؛ التحقق الرسمي على Linux محجوب
+**الحالة:** التعديلات البرمجية والتحقق المحلي مكتملة؛ التحقق الرسمي الكامل (بنموذج حقيقي) محجوب ببيانات الاعتماد و`HF_TOKEN`
 
-> **تحديث لاحق (23 Dec 2026):** بيئة Linux الرسمية أصبحت جاهزة (WSL2 Ubuntu-24.04 + Docker Desktop 29.10.1 + `/root/ple@40357c9` نظيف)، و`kit check` الرسمي غير المعدّل نجح بلومبينغ (Run L1: 8 مراحل PASS + `artifacts` WARN، `ready=false`). ما يلي سجل تاريخي للمرحلة 2.1/2.2؛ الحالة الحالية في `../ENGINEERING_AGENT_DEVELOPMENT_STATUS.md` و`KIT_CHECK_RESULTS.md`.
+> **تحديث لاحق (24 Dec 2026):** البيئة الرسمية الأساسية أصبحت خادم Ubuntu Server مستقل `mubark` (Ubuntu 26.04.1 LTS، Docker 29.1.3، `uv 0.14.0`، `/home/mubark/ple@40357c9` نظيف)، و`kit check` الرسمي غير المعدّل نجح بلومبينغ (Run S1: 8 مراحل PASS + `artifacts` WARN، `ready=false`، `KIT_EXIT=0`). بيئة WSL2 Ubuntu + Docker Desktop تبقى دليلاً سابقاً (Run L1). ما يلي سجل تاريخي للمرحلة 2.1/2.2؛ الحالة الحالية في `../ENGINEERING_AGENT_DEVELOPMENT_STATUS.md` و`KIT_CHECK_RESULTS.md`.
 
 ---
 
@@ -20,7 +20,8 @@
 | اختبارات محلية | ✅ ناجحة | agent_loop + e2e_synthetic + cost_estimation |
 | فحص بروتوكول محلي بدون Docker | ✅ ناجح | Smoke + MCP + Cancel (PLUMBING ONLY) |
 | `kit check` (Windows-hosted) | ✅ 8 مراحل PASS + `artifacts` WARN | بلومبينغ فقط؛ Run 8 على commit `8e2731a`؛ `ready=false` لغياب dev-set؛ انظر `KIT_CHECK_RESULTS.md` |
-| `kit check` رسمي على Linux | ❌ محجوب | WSL2 Ubuntu غير متاح |
+| `kit check` رسمي على Linux (WSL2، سابق) | ✅ Plumbing Only: 8 مراحل PASS + `artifacts` WARN | Run L1 على `/root/entry-copy@efd9ff4` مع `/root/ple@40357c9`؛ `ready=false` |
+| `kit check` رسمي على خادم Ubuntu Server مستقل (الأساسي) | ✅ Plumbing Only: 8 مراحل PASS + `artifacts` WARN | Run S1 على `mubark` (Ubuntu 26.04.1 LTS، Docker 29.1.3، `/home/mubark/ple@40357c9`) مع mock proxy خارج المستودع؛ commit `84a809d`؛ `ready=false`، `KIT_EXIT=0` |
 | أول درجة رسمية | ❌ لم تُحصل | يتطلب نموذجاً حقيقياً وبيانات dev |
 
 ---
